@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yagi Calculator App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0b1f3a, #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .calculator-box {
+            background: white;
+            color: black;
+            max-width: 500px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #0b1f3a;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            font-size: 18px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            background-color: gold;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .button-group button {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        function percentageNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = (numbers.num1 / 100) * numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+        }
+
+        function modulusNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = numbers.num1 % numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+        }
+
+        function clearCalculator() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("result").innerHTML = "Answer will show here";
+        }
+
+        .dark-mode {
+            background: #111827 !important;
+            color: white !important;
+        }
+
+        .dark-mode .calculator-box {
+            background: #1f2937 !important;
+            color: white !important;
+        }
+
+        .dark-mode h2 {
+            color: gold !important;
+        }
+
+        .dark-mode p {
+            color: white !important;
+        }
+
+        .dark-mode #result {
+            color: gold !important;
+        }
+
+        .dark-mode input {
+            background: #374151 !important;
+            color: white !important;
+            border: 1px solid #555 !important;
+        }
+
+        #history {
+            margin-top: 15px;
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 16px;
+            color: #111827;
+            min-height: 60px;
+        }
+
+        .dark-mode #history {
+            background: #374151 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Yagi Calculator App</h1>
+    <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+
+    <div class="calculator-box">
+        <h2>Simple Addition Calculator</h2>
+        <p>Enter two numbers below and click the button to calculate the answer.</p>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+
+    <div class="button-group">
+        <button onclick="addNumbers()">Add</button>
+        <button onclick="subtractNumbers()">Subtract</button>
+        <button onclick="multiplyNumbers()">Multiply</button>
+        <button onclick="divideNumbers()">Divide</button>
+        <button onclick="percentageNumbers()">%</button>
+        <button onclick="modulusNumbers()">Mod</button>
+        <button onclick="clearCalculator()">Clear</button>
+    </div>
+
+        <div id="result">Answer will show here</div>
+
+        <h3>Calculation History</h3>
+        <div id="history">No calculations yet.</div>
+    </div>
+
+    <script>
+        function getNumbers() {
+            let firstNumber = document.getElementById("num1").value;
+            let secondNumber = document.getElementById("num2").value;
+
+            if (firstNumber === "" || secondNumber === "") {
+                document.getElementById("result").innerHTML = "Please enter both numbers.";
+                return null;
+            }
+
+            return {
+               num1: Number(firstNumber),
+               num2: Number(secondNumber)
+            };
+        }
+
+        function addNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = numbers.num1 + numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+            addToHistory(numbers.num1 + " + " + numbers.num2 + " = " + answer);
+        }
+
+        function subtractNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = numbers.num1 - numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+            addToHistory(numbers.num1 + " - " + numbers.num2 + " = " + answer);
+        }
+
+        function multiplyNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = numbers.num1 * numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+            addToHistory(numbers.num1 + " × " + numbers.num2 + " = " + answer);
+        }
+
+        function divideNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = numbers.num1 / numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+            addToHistory(numbers.num1 + " ÷ " + numbers.num2 + " = " + answer);
+        }
+
+        function addToHistory(text) {
+            let historyBox = document.getElementById("history");
+
+            if (historyBox.innerHTML === "No calculations yet.") {
+            historyBox.innerHTML = "";
+        }
+
+        historyBox.innerHTML += text + "<br>";
+        }
+
+        function percentageNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = (numbers.num1 / 100) * numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+            addToHistory(numbers.num1 + "% of " + numbers.num2 + " = " + answer);
+        }
+
+        function modulusNumbers() {
+            let numbers = getNumbers();
+            if (!numbers) return;
+
+            let answer = numbers.num1 % numbers.num2;
+            document.getElementById("result").innerHTML = "Answer: " + answer;
+            addToHistory(numbers.num1 + " mod " + numbers.num2 + " = " + answer);
+        }
+
+        function clearCalculator() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("result").innerHTML = "Answer will show here";
+            document.getElementById("history").innerHTML = "No calculations yet.";
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+
+</body>
+</html>
